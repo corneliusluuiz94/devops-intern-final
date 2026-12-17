@@ -1,0 +1,16 @@
+# IDE metadata
+.idea/
+.vscode/
+*.iml
+*.swp
+.DS_Store
+
+# Secrets and state
+.env
+*.pem
+*.key
+*.tfstate*
+
+# Local scratch
+NOTES.md
+monitoring/data/
