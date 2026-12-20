@@ -9,12 +9,7 @@ An end-to-end pipeline for a containerised NGINX app: source control, build, aut
 
 ## Architecture
 
-```
- git push / PR --> GitHub Actions --> GHCR --> Nomad (+ Consul) --> Docker logs --> Promtail --> Loki --> Grafana
-                   lint, build,       image    docker driver        nginx-app       labels       store    Explore
-                   test, publish      :sha     /healthz check       container
-                   (publish on main)  :latest  rolling update
-```
+![Architecture: source, CI, registry, Nomad and Consul, Loki](docs/screenshots/architecture.png)
 
 - `app/` holds the NGINX image source. CI builds it with `BUILD_SHA=${{ github.sha }}`.
 - CI publishes `ghcr.io/corneliusluuiz94/devops-intern-final` tagged with the commit SHA and `latest`.
